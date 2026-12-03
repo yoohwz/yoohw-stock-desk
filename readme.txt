@@ -1,79 +1,73 @@
-=== YoOhw Stock Desk for WooCommerce ===
+=== Stock Desk for WooCommerce ===
 Contributors: yoohw
-Tags: woocommerce, inventory, stock, stock adjustments
+Tags: woocommerce, inventory, stock management, low stock, csv export
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Requires Plugins: woocommerce
 Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage WooCommerce stock, single and bulk adjustments, movement history, low stock views and basic CSV exports.
+Find low-stock products, adjust WooCommerce stock in bulk, review stock movement history, and export inventory and history to CSV.
 
 == Description ==
 
-YoOhw Stock Desk for WooCommerce is a free, standalone inventory workspace.
+Stock Desk for WooCommerce gives store teams one place in WordPress admin to check stock, update quantities after a count or delivery, and review what changed.
 
-* Inventory: product, SKU, variation, WooCommerce quantity, status and low stock threshold.
-* Search by name, SKU or ID; filter by category and stock status; sort and paginate.
-* Set, increase or decrease stock with a reason and optional note.
-* Bulk adjustments on each 25-product page with success, failure and skipped counts. No commercial usage limits.
-* Basic history with date, before/after, change, source, actor, reason and note.
-* Filtered inventory and movement CSV exports, streamed in chunks.
-* WooCommerce inventory settings and emails remain authoritative; no duplicate email sender.
+* **Find products.** Search by product name, SKU, or ID. Filter by category or stock status, including low stock and out of stock.
+* **Adjust stock.** Select one or more products on the current page to set, increase, or decrease stock. Choose a reason and add a note if needed. Each adjustment reports how many updates succeeded, failed, or were skipped.
+* **Review stock history.** See the quantity before and after each recorded change, along with its source, reason, and any note. Filter by product ID, source, reason, or date.
+* **Export to CSV.** Download inventory or stock history with the current filters applied across all result pages.
 
-To adjust one product, select its checkbox in Inventory and use the bulk adjustment bar. The same bar applies one operation to multiple selected products.
-
-Shared parent-managed stock appears once on its parent. Search a variation SKU/ID to find its stock owner. Variation-managed stock appears separately. Increasing stock records goods already received; there are no incoming shipments or purchase orders.
-
-History starts when tracking is active. Standard WooCommerce product saves, stock API changes, order reductions/restores and restocked refunds are observed. Existing historical changes and direct database writes are not reconstructed. Simultaneous external updates can limit observed before/after accuracy.
-
-Free requires no account, license key or paid service. It sends no telemetry. Only local WooCommerce data is processed. Stock history stores product name/SKU, quantities, timestamps, user ID, order reference, reason and optional notes. Do not enter personal information in notes. Administrators and shop managers with manage_woocommerce can view/export history; adjustments also require product edit permission.
+Stock Desk uses your existing WooCommerce quantities, backorder settings, and low-stock thresholds. WooCommerce continues to handle inventory emails. Stock Desk is free to use and requires no account or license key.
 
 == Installation ==
 
-1. Install and activate WooCommerce 8.0 or newer.
-2. Install this plugin in wp-content/plugins/yoohw-stock-desk and activate it.
-3. Open Stock Desk > Inventory. Enable WooCommerce stock management on products you want to manage.
+1. Install and activate WooCommerce 8.0 or later.
+2. In WordPress admin, go to **Plugins > Add New Plugin**, search for **Stock Desk for WooCommerce**, then install and activate it. If you already have the ZIP file, use **Upload Plugin**.
+3. Enable stock management in WooCommerce for the products you want to manage, then open **Stock Desk > Inventory**.
 
 == Frequently Asked Questions ==
 
-= How do I switch from a previous review build? =
+= How do I adjust stock? =
 
-Deactivate the previous Stock Manager review build before installing and activating Stock Desk. The new plugin folder gives it a separate entry on the Plugins screen. Activate only one Free build at a time. Stock Desk uses the same movement history and adjustment receipts, and activation does not change WooCommerce stock quantities.
+In **Stock Desk > Inventory**, select one or more rows, choose an action, enter the quantity and reason, and click **Apply to selected**. Each adjustment applies to up to 25 products on the current page. Viewing stock history and exporting CSV require permission to manage WooCommerce. Adjusting stock also requires permission to edit the affected products.
 
-= Can I manage decimal quantities and backorders? =
+= How does Stock Desk handle variations? =
 
-Existing WooCommerce quantity filters and backorder settings are respected. WooCommerce uses integer stock by default. This plugin does not enable fractional stock globally.
+Variations that manage their own stock appear as separate rows. When variations share stock managed by the parent product, the shared quantity appears once on the parent. Search by a variation's SKU or ID to find the product that owns its stock.
 
-= What happens when Premium is active? =
+= What changes does stock history record? =
 
-Free adjustment and tracking pause while Premium is active. Use Premium for stock operations. Existing Free history remains readable and exportable; neither activation nor switching changes quantities. Free does not import or merge Premium history and does not turn Premium into an add-on.
+While tracking is active, Stock Desk records manual adjustments, standard WooCommerce stock updates, stock reductions and restorations from orders, and refunds that restock items. Changes made before tracking began or written directly to the database are outside this history. Concurrent updates from other tools can affect the before-and-after quantities reported for those updates.
 
-= Are data deleted when the plugin is removed? =
+= Does Stock Desk support decimal quantities, backorders, and HPOS? =
 
-No. Deactivation and uninstall retain the Free movement table and settings. This preserves records for later reactivation or a switch to Premium. Back up and manage retained data according to your store policy.
+Yes. WooCommerce controls backorders and uses whole-number quantities by default. Stock Desk respects WooCommerce quantity filters when the store is configured to use decimal quantities. It supports WooCommerce High-Performance Order Storage (HPOS).
 
-= Does the prefix update keep my existing stock history? =
+= Can I import stock from a CSV file? =
 
-Yes. The 0.1.1 update preserves existing history and adjustment receipts in place. It does not change WooCommerce stock quantities. If the history storage cannot be upgraded safely, Free adjustments and tracking pause with an admin notice until the database issue is resolved; an empty history is not substituted.
+Stock Desk exports inventory and history as CSV. For imports, use the WooCommerce product CSV importer.
 
-= Can I import a CSV? =
+= What happens to my stock and history if I remove the plugin or activate Premium? =
 
-Use WooCommerce's product importer. This plugin only provides basic exports.
+Deactivating or uninstalling Stock Desk retains its history and settings. When Premium is active, it takes over stock adjustments and tracking. Existing history from this plugin remains available to view and export separately. Switching leaves WooCommerce quantities as they are.
+
+= What data does Stock Desk store? =
+
+Stock history is stored in your WordPress database. Records can include a product ID, name and SKU, quantities, a timestamp, the source and reason, and a user ID or order reference where applicable. Notes are optional. Avoid adding personal information to them. Stock Desk sends no telemetry.
 
 == Changelog ==
 
 = 0.1.3 =
-* Remove the optional author URL and read savepoint diagnostics through the WordPress database API.
+* Update the display name to Stock Desk for WooCommerce and refresh the plugin listing.
+* Read database diagnostics for stock adjustments through the WordPress database API.
 
 = 0.1.2 =
-* Rename the plugin to YoOhw Stock Desk for WooCommerce and update its directory slug and text domain.
+* Update the plugin folder and translation text domain to yoohw-stock-desk.
 
 = 0.1.1 =
-* Use the distinct yoohwsm prefix and correct the contributor username.
-* Preserve existing history and replay receipts when upgrading from 0.1.0.
+* Update internal identifiers while preserving existing stock history and adjustment records.
 
 = 0.1.0 =
-* Initial development candidate with inventory, adjustments, history and scoped CSV.
+* Initial version with inventory views, stock adjustments, stock history, and CSV exports.
