@@ -160,8 +160,9 @@ jobs:
           wp config set WP_DEBUG_DISPLAY false --raw --path="$WP_PATH"
           wp core install --path="$WP_PATH" --url=https://stock-manager.test --title="Stock Desk CI" --admin_user=admin --admin_password=password --admin_email=admin@example.test --skip-email
           wp plugin install woocommerce --path="$WP_PATH" --version="$WC_VERSION" --activate
-          ln -s "$GITHUB_WORKSPACE" "$WP_PATH/wp-content/plugins/yoohw-stock-desk"
-          wp plugin activate yoohw-stock-desk --path="$WP_PATH"
+          python3 bin/build-package.py "$RUNNER_TEMP/yoohw-stock-desk.zip"
+          wp plugin install "$RUNNER_TEMP/yoohw-stock-desk.zip" --path="$WP_PATH" --activate
+          wp plugin is-active yoohw-stock-desk --path="$WP_PATH"
           wp option update yoohwsm_disposable_tests 1 --path="$WP_PATH"
           if [ "$ORDER_STORAGE" = "hpos" ]; then
             wp option update woocommerce_custom_orders_table_enabled yes --path="$WP_PATH"
@@ -195,9 +196,8 @@ jobs:
       - name: Check WordPress.org review package
         if: ${{ matrix.php == '8.2' }}
         run: |
-          python3 bin/build-package.py "$RUNNER_TEMP/yoohwsm-review.zip"
           mkdir -p "$RUNNER_TEMP/yoohwsm-dist"
-          unzip -q "$RUNNER_TEMP/yoohwsm-review.zip" -d "$RUNNER_TEMP/yoohwsm-dist"
+          unzip -q "$RUNNER_TEMP/yoohw-stock-desk.zip" -d "$RUNNER_TEMP/yoohwsm-dist"
           wp plugin install plugin-check --version=2.2.0 --activate --path="${{ runner.temp }}/wordpress"
           wp plugin check "$RUNNER_TEMP/yoohwsm-dist/yoohw-stock-desk" --path="${{ runner.temp }}/wordpress" --format=json > "$RUNNER_TEMP/plugin-check.txt"
           python3 bin/check-plugin-check.py "$RUNNER_TEMP/plugin-check.txt"
