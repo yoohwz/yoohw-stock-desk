@@ -1,4 +1,4 @@
-# YoOhw Stock Desk for WooCommerce
+# Stock Desk for WooCommerce
 
 Free, standalone WooCommerce inventory management.
 

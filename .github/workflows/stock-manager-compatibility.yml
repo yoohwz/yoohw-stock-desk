@@ -143,7 +143,8 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: mysqli
-          tools: wp-cli
+          # WP-CLI 3.0.1 silently returned without activating Stock Desk on CI.
+          tools: wp-cli:2.12.0
           coverage: none
 
       - name: Install WordPress and WooCommerce
@@ -162,6 +163,7 @@ jobs:
           wp plugin install woocommerce --path="$WP_PATH" --version="$WC_VERSION" --activate
           ln -s "$GITHUB_WORKSPACE" "$WP_PATH/wp-content/plugins/yoohw-stock-desk"
           wp plugin activate yoohw-stock-desk --path="$WP_PATH"
+          wp plugin is-active yoohw-stock-desk --path="$WP_PATH"
           wp option update yoohwsm_disposable_tests 1 --path="$WP_PATH"
           if [ "$ORDER_STORAGE" = "hpos" ]; then
             wp option update woocommerce_custom_orders_table_enabled yes --path="$WP_PATH"

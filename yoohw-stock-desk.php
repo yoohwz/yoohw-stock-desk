@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: YoOhw Stock Desk for WooCommerce
+ * Plugin Name: Stock Desk for WooCommerce
  * Description: Manage WooCommerce stock, adjustments, movement history and basic CSV exports.
  * Version: 0.1.3
  * Requires at least: 6.3
@@ -8,7 +8,8 @@
  * Requires Plugins: woocommerce
  * WC requires at least: 8.0
  * WC tested up to: 10.9
- * Author: Yo Ohw Studio
+ * Author: YoOhw.com
+ * Author URI: https://yoohw.com/
  * Text Domain: yoohw-stock-desk
  * Domain Path: /languages
  * License: GPL-2.0-or-later
@@ -30,7 +31,7 @@ add_action( 'plugins_loaded', static function () {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		add_action( 'admin_notices', static function () {
 			if ( current_user_can( 'activate_plugins' ) ) {
-				echo '<div class="notice notice-warning"><p>' . esc_html__( 'YoOhw Stock Desk requires WooCommerce to be active.', 'yoohw-stock-desk' ) . '</p></div>';
+				echo '<div class="notice notice-warning"><p>' . esc_html__( 'Stock Desk requires WooCommerce to be active.', 'yoohw-stock-desk' ) . '</p></div>';
 			}
 		} );
 		return;
